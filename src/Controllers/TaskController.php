@@ -1,3 +1,7 @@
 <?php
-  class TaskController{} 
+class TaskController{
+  public function handler(){
+    echo 'Hello';
+  }
+} 
 ?> 
