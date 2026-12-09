@@ -30,4 +30,18 @@ class TaskRepository{
     
     array_push($this->tasks, $newTaskObj->toArray());
   }
+
+  public function toggle(int $id){
+    foreach($this->tasks as &$task){
+      if($task['id'] === $id){
+        $task['done'] = !$task['done'];
+        break;
+      }
+    }
+    unset($user);
+  }
+
+  public function delete(int $id){
+    $this->tasks = array_filter($this->tasks, function($task,$id){ $task->id !== $id;});
+  } 
 }
