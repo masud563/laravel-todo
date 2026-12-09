@@ -14,7 +14,14 @@ class Router{
   }
 
   public function dispatch($method, $path){
-    $this->routes[$method][$path]();
+    $handler = $this->routes[$method][$path] ?? null;
+
+    if(!$handler){
+      http_response_code(404);
+      echo 'not found'; 
+    return;
+    }
+    $handler();
   }
 
 }
