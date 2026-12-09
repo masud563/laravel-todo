@@ -42,6 +42,6 @@ class TaskRepository{
   }
 
   public function delete(int $id){
-    $this->tasks = array_filter($this->tasks, function($task,$id){ $task->id !== $id;});
+    $this->tasks = array_filter($this->tasks, function($task) use($id){ $task->id !== $id;});
   } 
 }
