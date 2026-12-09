@@ -2,17 +2,34 @@
 namespace App\Repositories;
 
 use App\Models\Task;
+use Exception;
+
 class TaskRepository{
 
   private array $tasks = [];
   private string $filePath ;
 
   private function load(){
+    if(!file_exists($this->filePath)){
+      throw new Exception("File does not exists");
+    }
+
+    if(!is_readable($this->filePath)){
+      throw new Exception("File is not readable");
+    }
     $json = file_get_contents($this->filePath);
     $this->tasks = json_decode($json, true);
   }
 
   private function save(){
+
+    if(!file_exists($this->filePath)){
+      throw new Exception("File does not exists");
+    }
+
+    if(!is_writable($this->filePath)){
+      throw new Exception("File is not writeable");
+    }
     $encodedJson = json_encode($this->tasks);
     file_put_contents($this->filePath, $encodedJson); 
   }
@@ -26,9 +43,10 @@ class TaskRepository{
   }
 
   public function add(string $title ){
-    $newTaskObj = new Task(count($this->tasks), $title);
+    $newTaskObj = new Task(count($this->tasks) + 1, $title);
     
     array_push($this->tasks, $newTaskObj->toArray());
+    $this->save();
   }
 
   public function toggle(int $id){
@@ -39,9 +57,11 @@ class TaskRepository{
       }
     }
     unset($user);
+    $this->save();
   }
 
   public function delete(int $id){
     $this->tasks = array_filter($this->tasks, function($task) use($id){ $task->id !== $id;});
+    $this->save();
   } 
 }
