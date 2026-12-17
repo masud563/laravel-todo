@@ -3,9 +3,9 @@ namespace App;
 
 
 class Router{
-  private array $routes;
+  private array $routes =[];
   
-  public function get($path, $func){
+  public function get(string $path,callable $func){
    $this->routes['GET'][$path] = $func;
   }
 
@@ -13,7 +13,7 @@ class Router{
     $this->routes['POST'][$path]=$handler;
   }
 
-  public function dispatch($method, $path){
+  public function dispatch(string $method, string $path){
     $handler = $this->routes[$method][$path] ?? null;
 
     if(!$handler){

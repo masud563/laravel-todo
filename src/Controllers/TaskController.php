@@ -4,15 +4,15 @@ use App\Repositories\TaskRepository;
 
 class TaskController{
 
-  public function __contruct(TaskRepository $tasks){
+  public function __construct(TaskRepository $tasks){
     
   }
   public function index(){
-    echo 'Hello';
+    require __DIR__."./../Views/tasks.php";
   }
 
   public function store(){
-
+    echo '/tasks';
   }
 
   public function toggle(){

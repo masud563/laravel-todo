@@ -4,7 +4,6 @@ require __DIR__.'/../vendor/autoload.php';
 use App\Router;
 use App\Controllers\TaskController;
 use App\Repositories\TaskRepository;
-
 $controller = new TaskController(new TaskRepository(__DIR__.'/../storage/tasks.json'));
 
 $router = new Router();
