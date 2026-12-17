@@ -2,7 +2,7 @@
 namespace App\Views;
 use App\Repositories\TaskRepository;
 
-$tasks = new TaskRepository(__DIR__."../../storage/tasks.json");
+$tasks = new TaskRepository(__DIR__."./../../storage/tasks.json");
 ?>
 <html>
 

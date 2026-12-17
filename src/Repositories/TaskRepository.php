@@ -11,7 +11,7 @@ class TaskRepository{
 
   private function load(){
     if(!file_exists($this->filePath)){
-      touch('tasks.json');
+      throw new Exception("File does not exists");
     }
 
     if(!is_readable($this->filePath)){
